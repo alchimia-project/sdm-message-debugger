@@ -1,0 +1,6 @@
+*/*.db
+.pytest_cache/
+.venv/
+.vscode/
+**/__pycache__/*
+/test_data/*.json

@@ -1,0 +1,74 @@
+[
+    {
+        "type": "EAFCyclicData",
+        "id": "some:urn:scheme:0",
+        "dateCreated": "2024-06-21T14:00:04.119Z",
+        "dateModified": "2024-06-21T14:00:04.119Z",
+        "processName": "eaf_1",
+        "heatNumber": 123455
+    },
+    {
+        "type": "ProcessEvent",
+        "id": "some:urn:scheme:1",
+        "dateCreated": "2024-06-21T14:01:00.551Z",
+        "dateModified": "2024-06-21T14:01:00.551Z",
+        "processName": "eaf_1",
+        "heatNumber": 123455
+    },
+    {
+        "type": "MaterialAddition",
+        "id": "some:urn:scheme:2",
+        "dateCreated": "2024-06-21T14:03:40.229Z",
+        "dateModified": "2024-06-21T14:03:40.229Z",
+        "processName": "eaf_1",
+        "heatNumber": 123456
+    },
+    {
+        "type": "MaterialAddition",
+        "id": "some:urn:scheme:3",
+        "dateCreated": "2024-06-21T14:10:05.101Z",
+        "dateModified": "2024-06-21T14:10:05.101Z",
+        "processName": "eaf_1",
+        "heatNumber": 123456
+    },
+    {
+        "type": "EAFCyclicData",
+        "id": "some:urn:scheme:4",
+        "dateCreated": "2024-06-21T14:11:22.761Z",
+        "dateModified": "2024-06-21T14:11:22.761Z",
+        "processName": "eaf_1",
+        "heatNumber": 123456
+    },
+    {
+        "type": "EAFCyclicData",
+        "id": "some:urn:scheme:5",
+        "dateCreated": "2024-06-21T14:13:54.119Z",
+        "dateModified": "2024-06-21T14:13:54.119Z",
+        "processName": "eaf_1",
+        "heatNumber": 123456
+    },
+    {
+        "type": "EAFCyclicData",
+        "id": "some:urn:scheme:6",
+        "dateCreated": "2024-06-21T14:15:12.101Z",
+        "dateModified": "2024-06-21T14:15:12.101Z",
+        "processName": "eaf_1",
+        "heatNumber": 123456
+    },
+    {
+        "type": "SteelProcessMeasurement",
+        "id": "some:urn:scheme:7",
+        "dateCreated": "2024-06-21T14:18:34.642Z",
+        "dateModified": "2024-06-21T14:18:34.642Z",
+        "processName": "eaf_1",
+        "heatNumber": 123456
+    },
+    {
+        "type": "ProcessEvent",
+        "id": "some:urn:scheme:8",
+        "dateCreated": "2024-06-21T14:20:41.928Z",
+        "dateModified": "2024-06-21T14:20:41.928Z",
+        "processName": "eaf_1",
+        "heatNumber": 123456
+    }
+]

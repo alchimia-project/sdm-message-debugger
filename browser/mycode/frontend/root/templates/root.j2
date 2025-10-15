@@ -1,0 +1,21 @@
+{% extends "components/base.j2" %}
+
+{# Assigning "parameters" for root template: #}
+{% set page_title = "SDM Message Debugger" %}
+{% set is_root_page = true %}
+
+{% block page_content %}
+
+<p>This application enables you to browse the metadata of Smart Data Model messages.
+This is supposed to help debugging problems and monitoring in case of errors in the 
+message sequence.</p>
+
+<p>The following pages exist here:</p>
+
+<ul>
+    <li><a class="button-like" href="{{ url_for('metadata_browser_bp.metadata_browser') }}">Heat metadata browser</a></li>
+</ul>
+
+<p>Build information: {{ build_info }}</p>
+
+{% endblock %}

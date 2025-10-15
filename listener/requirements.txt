@@ -1,0 +1,12 @@
+colorama==0.4.6
+greenlet==3.2.3
+iniconfig==2.1.0
+kafka-python==2.2.15
+mysqlclient==2.2.7
+packaging==25.0
+pluggy==1.6.0
+Pygments==2.19.2
+pytest==8.4.1
+python-dotenv==1.1.1
+SQLAlchemy==2.0.42
+typing_extensions==4.14.1

@@ -1,0 +1,5 @@
+{
+  "kafka_endpoint": "localhost:9092",
+  "topic_for_publish": "dev_eaf",
+  "timeout_ms": 7000
+}

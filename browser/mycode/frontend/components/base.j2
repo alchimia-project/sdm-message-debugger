@@ -1,0 +1,60 @@
+{# 
+This is the common parent template suitable for all pages.
+Inherit this template to avoid repeating same code multiple times.
+
+Expected "parameters" from the child template:
+- page_title: string
+- is_root_page: boolean (optional)
+- build_info: string (optional)
+- extra_javascript_files: string[] (optional)
+
+#}<!DOCTYPE html>
+<html lang="en"><head>
+
+    <title>{{ page_title }} · SDM Message Debugger</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link href="{{ url_for('static', filename='css/basic.css') }}" rel="stylesheet" />
+    {% if extra_javascript_files %}
+        {% for filename in extra_javascript_files %}
+            <script src="{{ url_for('static', filename='js/' + filename) }}"></script>
+        {% endfor %}
+    {% endif %}
+</head>
+
+<body>
+
+    {# Use this function to build local URLs with the URL prefix #}
+    <script type="text/javascript">
+        function buildLocalUrl(relativeUrl)
+        {
+            return "{{ webapp_url_path_prefix }}" + relativeUrl
+        }
+    </script>
+
+    <main>
+
+    <h1>{{ page_title }}</h1>
+
+    {% if not is_root_page %}
+        <nav>
+            <a href="{{ url_for('root_bp.root') }}">Home</a>
+            <a href="{{ url_for('metadata_browser_bp.metadata_browser') }}">Heat metadata browser</a>
+        </nav>
+    {% endif %}
+
+    {# The actual content will be included here when this template is inherited. #}
+    {% block page_content %}{% endblock %}
+
+    </main>
+
+    <footer>
+        <hr />
+        <p>Copyright © 2025 <a href="https://www.bfi.de">VDEh-Betriebsforschungsinstitut GmbH</a></p>
+        <p>This software was developed in the research project ALCHIMIA. 
+        <a href="https://alchimia-project.eu">[Website]</a> | 
+        <a href="https://github.com/alchimia-project">[Github]</a></p>
+        <p>This work has been supported by the project "Data and decentralized Artificial intelligence for a competitive and green European metallurgy industry" (ALCHIMIA), which has received funding from the European Union's Horizon Europe research and innovation programme under grant agreement No. 101070046. Views and opinions expressed are however those of the authors only and do not necessarily reflect those of the European Union. Neither the European Union nor the granting authority can be held responsible for them.</p>
+    </footer>
+
+</body></html>

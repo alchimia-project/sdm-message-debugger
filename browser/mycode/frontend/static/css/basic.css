@@ -1,0 +1,148 @@
+body {
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    max-width: 1200px;
+}
+
+nav {
+    background-color: #e7f2ef;
+    padding: 0.3rem;
+    border: 0.05rem solid #c0c0c0;
+}
+nav > a {
+    text-decoration: none;
+}
+nav > a::before {
+    content: "\005B\0020"; /* 005B: '['; 0020: space */
+}
+nav > a::after {
+    content: "\0020\005D"; /* 005D: ']'; 0020: space */
+}
+
+div.radio-button-option {
+    margin: 0.5rem;
+}
+div.fieldset-instruction {
+    margin-top: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+form {
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+}
+
+input {
+    font-size: 120%;
+}
+
+input.numeric {
+    text-align: right;
+    width: 5rem;
+}
+
+button {
+    font-size: 120%;
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+}
+
+.button-like {
+    cursor: default;
+    display: inline-block;
+    text-decoration: none;
+    padding: 0.3rem;
+    margin: 0.4rem;
+    border: 0.1rem solid #404040;
+    border-radius: 0.15rem;
+    background-color: #f0f0f0;
+    color: #000000;
+    font-size: 120%;
+}
+.button-like:hover {
+    text-decoration: none;
+    background-color: #e0e0e0;
+}
+
+select {
+    font-size: 120%;
+}
+
+fieldset {
+    margin-bottom: 0.7rem;
+    margin-top: 0.7rem;
+    padding: 1rem;
+}
+
+details {
+    border: 1px solid #c0c0c0;
+}
+details > summary {
+    font-weight: bold;
+    padding: 0.5rem;
+}
+details > div {
+    padding: 0.5rem 0.5rem 1rem 0.5rem;
+}
+
+.parallel-component-container {
+    display: flex;
+}
+.parallel-component {
+    display: flex;
+    flex-direction: column;
+    padding-right: 1rem;
+}
+.parallel-component > label {
+    padding-right: 0.5rem;
+}
+
+.nice-background {
+    background-color: #e7f2ef;
+}
+
+h1 {
+    border-bottom: 2px solid #1c9b77;
+    padding-left: 9rem;
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+    background-image: url("../images/alchimia.png");
+    background-position: 0rem 1.4rem; /* left top */
+    background-repeat: no-repeat;
+    background-size: auto 60px;
+}
+
+table {
+    margin-bottom: 1rem;
+    border-collapse: collapse;
+}
+
+th {
+    text-align: left;
+}
+
+th,td {
+    padding: 0.3rem;
+    vertical-align: top;
+    border-top: 1px solid #c0c0c0;
+    border-bottom: 1px solid #c0c0c0;
+    border-left: 0;
+    border-right: 0;
+}
+td.numeric {
+    text-align: right;
+    font-family: monospace;
+    font-size: 120%;
+}
+
+#error-msg-specific {
+    background-color: #eec1c1;
+    padding: 0.5rem;
+}
+#error-msg-specific::before {
+    content: "\0021\0021\0020"; /* 005B: '!'; 0020: space */
+    font-size: 150%;
+}
+
+legend {
+    font-weight: bold;
+}

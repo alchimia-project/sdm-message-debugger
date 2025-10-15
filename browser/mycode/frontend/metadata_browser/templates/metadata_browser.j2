@@ -1,0 +1,134 @@
+{% extends "components/base.j2" %}
+
+{#
+Expected "parameters":
+- database_desc: string
+#}
+
+{# Assigning "parameters" for root template: #}
+{% set page_title = "Heat metadata browser" %}
+{% set is_root_page = false %}
+{% set extra_javascript_files = ["metadata_browser.js"] %}
+
+{% block page_content %}
+
+<p>PLEASE NOTE! This tool is fully ignorant about any meaning of the message sequence or the payload.
+It merely looks at the metadata on a generic level.</p>
+
+<p id="updating-msg"></p>
+
+<div id="all-controls-container">
+    
+    <details class="nice-background">
+        <summary>Time options</summary>
+
+        <div class="parallel-component-container" id="container-time-options">
+            <div class="parallel-component">
+                <label for="select-timefield">Time field to observe:</label>
+                <select name="select-timefield" id="select-timefield">
+                    <option value="myDateReceived">(Message received)</option>
+                    <option value="dateCreated">dateCreated</option>
+                    <option value="dateModified">dateModified</option>
+                    {# Future addition: dateObserved #}{#<option value="dateObserved">dateObserved</option>#}
+                </select>
+            </div>
+            <div class="parallel-component">
+                <label for="select-timedisplay">Time display:</label>
+                <select name="select-timedisplay" id="select-timedisplay">
+                    <option value="relative">Relative to oldest message of heat</option>
+                    <option value="absolute">Absolute ISO 8601</option>
+                </select>
+            </div>
+        </div>
+
+    </details>
+    
+    <fieldset class="nice-background">
+        <legend>Database table to browse</legend>
+        <select name="select-table" id="select-table">
+            <option disabled selected value>-- Select --</option>
+        </select>
+    </fieldset>
+
+    <fieldset class="nice-background">
+        <legend>Data selection</legend>
+
+        <div id="container-data-selection">
+            <div class="fieldset-instruction">The data will refresh automatically whenever you change the selection.</div>
+
+            <div id="container-processname" class="parallel-component-container">
+                <div class="parallel-component">
+                    <label for="select-processname">Process:</label>
+                    <select name="select-processname" id="select-processname">
+                        <option disabled selected value>-- Select --</option>
+                    </select>
+                </div>
+                <div id="container-heatnumber" class="parallel-component">
+                    <label for="select-heatnumber">Heat:</label>
+                    <select name="select-heatnumber" id="select-heatnumber">
+                        <option disabled selected value>-- Select --</option>
+                    </select>
+                </div>
+                <div id="container-showlatest" class="parallel-component">
+                    <div class="button-like" id="button-showlatest">Check for new data now</div>
+                </div>
+            </div>
+        </div>
+
+    </fieldset>
+</div>
+
+<p id="error-msg-specific"></p>
+
+<fieldset class="nice-background">
+    <legend>Message overview</legend>
+    
+    {# Placeholder: #}
+    <div class="fieldset-instruction" id="msg-data-retrieved"></div>
+
+    {# Placeholder: #}
+    <div class="fieldset-instruction" id="msg-total-count"></div>
+
+    {# Placeholder: #}
+    <table id="msg-overview">
+        <tr><td>Oldest</td><td id="msg-oldest-type"></td><td id="msg-oldest-time"></td></tr>
+        <tr><td>Newest</td><td id="msg-newest-type"></td><td id="msg-newest-time"></td></tr>
+    </table>
+    
+    {# Placeholder: #}
+    <div id="msg-info-all-types"></div>
+
+</fieldset>
+
+{# TODO-2 impl warnings feature #}
+{#<fieldset class="nice-background">
+    <legend>Warnings</legend>
+    <div class="fieldset-instruction">Warnings, if any, can reveal problems or inconsistencies in the message source.</div>
+    <div id="warnings-total" class="fieldset-instruction">Warnings total: 7</div>
+    <table>
+        <tr><td>Missing value: 'type'</td><td>1</td></tr>
+        <tr><td>Missing value: 'dateCreated'</td><td>3</td></tr>
+        <tr><td>Missing value: 'heatNumber'</td><td>3</td></tr>
+    </table>
+</fieldset>#}
+
+{# TODO-2 impl Datetime consistency feature #}
+{#<fieldset class="nice-background">
+    <legend>Datetime consistency</legend>
+
+    <table>
+        <tr><th>Time zone</th><th>dateCreated</th><th>dateModified</th><th>dateObserved</th></tr>
+        <tr><td>''</td><td class="numeric">...</td><td class="numeric">...</td><td class="numeric">...</td></tr>
+        <tr><td>'Z'</td><td class="numeric">...</td><td class="numeric">...</td><td class="numeric">...</td></tr>
+        <tr><td>'+02:00'</td><td class="numeric">...</td><td class="numeric">...</td><td class="numeric">...</td></tr>
+        <tr><td>'+00:00'</td><td>...</td><td>...</td><td>...</td></tr>
+        <tr><td>Error</td><td>...</td><td>...</td><td>...</td></tr>
+    </table>
+</fieldset>#}
+
+{# Setting up JavaScript for the page #}
+<script>
+    document.onload = metadataBrowserPageLoad();
+</script>
+
+{% endblock %}

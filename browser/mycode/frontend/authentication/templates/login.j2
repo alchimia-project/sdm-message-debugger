@@ -1,0 +1,22 @@
+{# Expecting the following "parameters":
+- login_mode (str)
+- login_page_external_url (str; optional)
+#}
+
+<h1>SDM Message Debugger | Login required</h1>
+
+{% if login_mode == 'none' and not login_page_external_url %}
+
+    <form method="post">
+        <button type="submit">Login</button>
+    </form>
+
+{% elif login_mode == 'external' and login_page_external_url %}
+
+    <p>Please log in <a href="{{ login_page_external_url }}">here</a>.</p>
+
+{% else %}
+
+    <p>Login mode not configured properly!</p>
+
+{% endif %}

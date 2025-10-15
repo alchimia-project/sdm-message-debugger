@@ -1,0 +1,33 @@
+"""
+File creator: Petri Kannisto, BFI (VDEh-Betriebsforschungsinstitut)
+File created: April 2025
+Editor(s): Petri Kannisto
+"""
+
+ENV_URL_PATH_PREFIX = "URL_PATH_PREFIX"
+
+# Login related
+ENV_LOGIN_MODE = "LOGIN_MODE"
+ENV_LOGIN_MODE_VALUE_NONE = "none"
+ENV_LOGIN_PAGE_EXTERNAL_URL = "LOGIN_PAGE_EXTERNAL_URL"
+ENV_SESSION_DOMAIN_NAME = "SESSION_DOMAIN_NAME"
+ENV_SECRET_KEY = "SECRET_KEY"
+
+ENV_DB_HOST = "DB_HOST"
+ENV_DB_PORT = "DB_PORT"
+ENV_DB_NAME = "DB_NAME"
+ENV_DB_USERNAME = "DB_USERNAME"
+ENV_DB_PASSWORD = "DB_PASSWORD"
+ENV_DB_TABLES = "DB_TABLES"
+
+DEFAULT_LOGGER_NAME = "web_gui_default_logger"
+
+EMPTY_VALUE_IN_API = "__empty"
+
+DBFIELD_RECORD_ID = "myRecordId"
+DBFIELD_RECEIVED = "myDateReceived"
+DBFIELD_DATECREATED = "dateCreated"
+DBFIELD_DATEMODIFIED = "dateModified"
+DBFIELD_PROCESS = "processName"
+DBFIELD_HEAT = "heatNumber"
+DBFIELD_TYPE = "type"
