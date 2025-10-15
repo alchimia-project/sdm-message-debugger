@@ -1,5 +1,5 @@
 
-# sdm-message-debugger
+# smart-process-industry-message-debugger
 
 ![ALCHIMIA project logo](docs/figures/alchimia.png)
 
@@ -7,10 +7,11 @@
 ## Introduction
 
 This system enables the monitoring of Smart Data Model messages from a message broker (Kafka in this case), saving the related metadata into a database for later browsing.
+The data should come in _heats_, that is, it is assumed that industrial batch processes are being observed.
+The expected metadata fields follow the new Smart Data Model subject, "ProcessIndustry", being developed in ALCHIMIA project.
 
 ![Browser UI screenshot](docs/figures/screenshot_browser_gui.png)
 
-The data should come in heats, that is, it is assumed that industrial batch processes are being observed.
 In real use cases, each heat usually follows a particular message sequence.
 Although this tool is agnostic of this sequence, it provides you with an overview of the messages received for each heat.
 
