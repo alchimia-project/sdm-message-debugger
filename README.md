@@ -8,7 +8,8 @@
 
 This system enables the monitoring of Smart Data Model messages from a message broker (Kafka in this case), saving the related metadata into a database for later browsing.
 The data should come in _heats_, that is, it is assumed that industrial batch processes are being observed.
-The expected metadata fields follow the new Smart Data Model subject, "ProcessIndustry", being developed in ALCHIMIA project.
+The expected metadata fields follow the new Smart Data Model subject, "IndustrialProcess", developed in the Horizon-Europe-funded project ALCHIMIA:
+[https://github.com/smart-data-models/dataModel.IndustrialProcess](https://github.com/smart-data-models/dataModel.IndustrialProcess)
 
 ![Browser UI screenshot](docs/figures/screenshot_browser_gui.png)
 
@@ -21,7 +22,7 @@ The supported metadata fields are:
   - `dateCreated` and `dateModified` (in the future, maybe `dateObserved` too)
   - `id`
   - `type`
-- From the "Smart Process Industry" JSON data model of ALCHIMIA project:
+- From the "IndustrialProcess" JSON data model of ALCHIMIA project:
   - `processName`
   - `heatNumber`
 - Other metadata:
@@ -104,3 +105,4 @@ This work has been supported by the project "Data and decentralized Artificial i
 
 - [https://alchimia-project.eu](https://alchimia-project.eu)
 - [https://github.com/alchimia-project](https://github.com/alchimia-project)
+- [https://github.com/smart-data-models/dataModel.IndustrialProcess](https://github.com/smart-data-models/dataModel.IndustrialProcess)
